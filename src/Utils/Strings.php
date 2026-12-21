@@ -27,7 +27,7 @@ final class Strings
 	 */
 	public static function createFromFormat(string $value, string $format, bool $midnight = true): \DateTimeInterface
 	{
-		$dt = date_create_from_format($format, $value);
+		$dt = date_create_from_format($format, $value) ?: date_create_from_format('Y-m-d', substr($value, 0, 10));
 		if ($dt === false) {
 			throw new InvalidArgument('Create DateTime from string faild. Probably you have bad format.');
 		}
